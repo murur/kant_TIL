@@ -3,7 +3,7 @@
 KANT 부트캠프에서 매일 학습한 내용을 기록하고 복습하는 저장소입니다.
 Notion에 작성한 학습 기록을 수업 주제별 Markdown으로 정리했습니다. 코드, 실습 과정, 오류 원인 및 검증 결과는 원문 기준으로 보존했습니다.
 
-**수록 기간:** 2026-11-02 ~ 2026-12-23 (총 36일)
+**수록 기간:** 2026-11-02 ~ 2026-12-29 (총 39일)
 
 ## 학습 분야
 
@@ -19,7 +19,7 @@ Notion에 작성한 학습 기록을 수업 주제별 Markdown으로 정리했�
 | [Frontend/JavaScript](Frontend/JavaScript/) | 3 | JS 문법, DOM, 비동기 |
 | [Frontend/React](Frontend/React/) | 5 | React, TypeScript, Tailwind, Vercel |
 | [Frontend/Next.js](Frontend/Next.js/) | 3 | App Router, Server Action, CRUD |
-| [Projects/OPICK](Projects/OPICK/) | 4 | 팀 프로젝트 기획·구현·검증 |
+| [Projects/OPICK](Projects/OPICK/) | 7 | 팀 프로젝트 기획·구현·검증 |
 
 ## 날짜별 학습 목차
 
@@ -91,6 +91,10 @@ Notion에 작성한 학습 기록을 수업 주제별 Markdown으로 정리했�
 - 2026-12-21 · [장바구니 구현과 수업 비교](Projects/OPICK/2026-12-21_cart-implementation.md) — KANT CAFE의 장바구니와 kant-blog의 서버 조회를 OPICK에 적용하고, 조합 비교·단계별 URL·탭 저장소 구독을 새로 학습했다.
 - 2026-12-22 · [메뉴 DB 연동과 주문 PR](Projects/OPICK/2026-12-22_catalog-db-orders.md) — 샘플 주문 옵션을 Supabase 조회로 전환하고, 공통 메뉴·필터·선택 상품 합계 및 모의 결제를 연결하여 PR #76을 main에 병합했다.
 - 2026-12-23 · [주문 검증·관리자 목록·당류 목표](Projects/OPICK/2026-12-23_order-validation-admin-sugar.md) — 중복·선택 주문 검증 및 이슈 마감, 주문 UI 개선(#88), 관리자 주문 목록·상태 필터와 마이페이지 당류 목표 연동(#92, 병합 전). 전날 #82 DB 저장과 회원별 장바구니도 보충 복습했다.
+
+- 2026-12-24 · [관리자 주문 상세·상태 변경·한국 시간](Projects/OPICK/2026-12-24_admin-orders-status-timezone.md) — 관리자 주문 상세 조회, 상태 변경과 동시 수정 방지, 날짜 필터·페이지네이션, 한국 시간 표시를 구현하고 #99를 병합했다.
+- 2026-12-28 · [주문 UX·추천 연동·장바구니 배지·토핑 관리](Projects/OPICK/2026-12-28_order-ux-cart-badge-toppings.md) — 주문 단계·추천 조합·맛 필터·당류 색상을 개선하고 회원별 장바구니 배지, 주문번호 검색, 토핑 관리 및 최신 데이터 검증을 구현했다 (#109).
+- 2026-12-29 · [관리자 공통 CSS·최종 시연·회고](Projects/OPICK/2026-12-29_admin-css-final-demo-retrospective.md) — 관리자 주문 관리에 globals.css 공통 클래스를 적용해 #118을 병합하고, 손님·관리자 시연과 주문 검증, 기술적 문제 해결을 최종 발표 자료로 정리했다.
 
 ## 기록 규칙
 
