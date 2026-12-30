@@ -3,7 +3,7 @@
 KANT 부트캠프에서 매일 학습한 내용을 기록하고 복습하는 저장소입니다.
 Notion에 작성한 학습 기록을 수업 주제별 Markdown으로 정리했습니다. 코드, 실습 과정, 오류 원인 및 검증 결과는 원문 기준으로 보존했습니다.
 
-**수록 기간:** 2026-11-02 ~ 2026-12-29 (총 39일)
+**수록 기간:** 2026-11-02 ~ 2026-12-30 (총 40일)
 
 ## 학습 분야
 
@@ -19,6 +19,7 @@ Notion에 작성한 학습 기록을 수업 주제별 Markdown으로 정리했�
 | [Frontend/JavaScript](Frontend/JavaScript/) | 3 | JS 문법, DOM, 비동기 |
 | [Frontend/React](Frontend/React/) | 5 | React, TypeScript, Tailwind, Vercel |
 | [Frontend/Next.js](Frontend/Next.js/) | 3 | App Router, Server Action, CRUD |
+| [Backend/FastAPI](Backend/FastAPI/) | 1 | Python API, 데이터 모델, 경로·입력 검증과 오류 처리 |
 | [Projects/OPICK](Projects/OPICK/) | 7 | 팀 프로젝트 기획·구현·검증 |
 
 ## 날짜별 학습 목차
@@ -85,6 +86,10 @@ Notion에 작성한 학습 기록을 수업 주제별 Markdown으로 정리했�
 - 2026-12-15 · [Next.js Server Action·폼과 PostgreSQL 연결](Frontend/Next.js/2026-12-15_server-actions-postgresql.md) — 글 작성 폼과 서버 응답을 연결하며 PostgreSQL 접속 확인 API를 만들었다.
 - 2026-12-16 · [Next.js·PostgreSQL 게시글 CRUD](Frontend/Next.js/2026-12-16_postgresql-crud.md) — 샘플 데이터를 PostgreSQL로 옮겨 글 조회·작성·수정·삭제를 서버 액션으로 연결했다.
 
+### Backend/FastAPI
+
+- 2026-12-30 · [FastAPI 백엔드 기초와 API 라우팅](Backend/FastAPI/2026-12-30_fastapi-basics-routing.md) — 3차 커밋까지 기본 API, 쿼리 계산, Pydantic·Enum·Field, 상품 딕셔너리 조회와 404 처리를 정리했다.
+
 ### Projects/OPICK
 
 - 2026-12-18 · [OPICK 팀 회의·기능명세서](Projects/OPICK/2026-12-18_requirements.md) — 팀 프로젝트의 기능명세와 사용자 주문 흐름·담당 범위를 정의했다.
@@ -110,7 +115,9 @@ Notion에 작성한 학습 기록을 수업 주제별 Markdown으로 정리했�
 ## 기록 규칙
 
 - 기존 수업 주제의 폴더에 `YYYY-MM-DD_topic.md`를 추가합니다.
-- 같은 날짜라도 독립된 수업 주제라면 별도 기록으로 구분하고, 팀 프로젝트는 `Projects/프로젝트명` 아래에 모읍니다.
+- 같은 날짜의 문서가 있으면 내용을 보존하며 추가하고, 여러 학습 주제는 해당 문서 안에서 구분합니다. 팀 프로젝트는 `Projects/프로젝트명` 아래에 모읍니다.
+- GitHub에는 Notion 작성이 완료된 확정본을 반영합니다.
 - 코드와 실제 확인 결과를 구분하고, 보충 설명이나 미검증 항목은 명시합니다.
 - 공개 저장소에는 연락처·비밀번호·환경 변수 값·비공개 Notion 링크 및 강의 원본 캡처를 넣지 않습니다. 예시 값으로 바꾸고 캡처 설명은 남겼습니다.
 - 각 노트는 작성 당시의 학습 기록입니다. 이후 변경된 프로젝트 상태와 구분합니다.
+
