@@ -1,13 +1,22 @@
-# 2026-11-17 TIL | 데이터 입력과 조회
+# 2026-11-17 TIL | PostgreSQL 데이터 입력·SELECT 조건 조회
+
+## 01. 학습 개요
 
 - **학습일:** 2026-11-17
 - **분류:** SQL
-- **핵심 요약:** 데이터를 채우고 원하는 데이터만 출력 하는 방법
+- **핵심 키워드:** INSERT, 복합 기본 키, FK, SELECT, DISTINCT, WHERE
+- **한 줄 요약:** 수강 신청과 강사 테이블을 연결하고 시드 데이터를 활용해 조회 조건과 계산 열을 실습했다.
 - [전체 학습 목차](../README.md)
 
----
+**목차**
 
-## 1. 수강 신청 테이블과 복합 기본 키
+- [핵심 개념 및 실습](#02-핵심-개념-및-실습)
+- [검증 및 트러블슈팅](#03-검증-및-트러블슈팅)
+- [복습 체크리스트](#04-복습-체크리스트)
+
+## 02. 핵심 개념 및 실습
+
+### 1. 수강 신청 테이블과 복합 기본 키
 
 ```sql
 CREATE TABLE enrollments
@@ -39,7 +48,7 @@ WHERE member_id = 2
   AND enroll_month = '2026-10';
 ```
 
-## 2. 강사 테이블과 담당 강사 연결
+### 2. 강사 테이블과 담당 강사 연결
 
 수업 코드는 전날 스키마의 sports\_id를 사용했다.
 
@@ -66,7 +75,7 @@ ADD COLUMN instructor_id INT REFERENCES instructors (instructor_id);
 
 수업 원문의 DROP과 REFERENCES에는 단수형 instructor가 적혀 있었다. 실제 테이블은 복수형 instructors다. 위에는 참조명을 복수형으로 수정하고, 삭제문은 실행용 예제에서 뺐다. DROP TABLE에 CASCADE를 붙이면 참조 제약도 함께 삭제될 수 있다.
 
-## 3. 시드 데이터와 오류 확인
+### 3. 시드 데이터와 오류 확인
 
 시드 파일에 적힌 INSERT 행은 종목 4개, 강사 8명, 강좌 14개, 회원 60명, 사물함 배정 18건, 수강 신청 200건이다. 종목은 수영, 헬스, 골프연습, 스포츠댄스다.
 
@@ -77,7 +86,7 @@ ADD COLUMN instructor_id INT REFERENCES instructors (instructor_id);
 
 파일 상단의 TRUNCATE는 주석이고, 실제 실행문은 DROP DATABASE sportscenter로 시작한다. 데이터베이스를 초기화할 때만 postgres DB에 연결해 실행한다.
 
-### 터미널 오류 확인
+#### 터미널 오류 확인
 
 - relation "instructors" does not exist가 나오면 연결된 DB와 CREATE TABLE 성공 여부부터 확인한다.
 - column "sport\_id" of relation "courses" does not exist가 나오면 courses의 컬럼명을 확인한다. 기존 테이블의 sports\_id와 시드의 sport\_id가 다를 때 발생한다.
@@ -92,9 +101,9 @@ ADD COLUMN instructor_id INT REFERENCES instructors (instructor_id);
 
 위 명령은 psql에서 실행한다. 오류 해결 여부는 수정 후 명령을 다시 실행해 확인한다.
 
-## 4. SELECT 조회 실습
+### 4. SELECT 조회 실습
 
-### 별칭과 계산 열
+#### 별칭과 계산 열
 
 ```sql
 SELECT course_name AS 강좌명,
@@ -106,7 +115,7 @@ LIMIT 5;
 
 AS는 조회 결과의 열 이름을 붙인다. fee \* 3은 조회 시에 계산한다. LIMIT 5는 최대 다섯 행을 반환한다. 강좌 번호 순으로 동일한 다섯 행을 보려면 LIMIT 앞에 ORDER BY course\_id를 추가한다.
 
-### DISTINCT로 중복 제거
+#### DISTINCT로 중복 제거
 
 ```sql
 SELECT DISTINCT region FROM members;
@@ -115,7 +124,7 @@ SELECT DISTINCT sport_id, level FROM courses;
 
 첫 쿼리는 지역을 한 번씩 보여준다. 두 번째는 종목과 수준의 **조합**을 한 번씩 보여준다. sport\_id는 시드 기준 컬럼명이다.
 
-### WHERE와 COUNT
+#### WHERE와 COUNT
 
 ```sql
 SELECT * FROM members WHERE member_id <= 7;
@@ -132,3 +141,15 @@ SELECT * FROM members WHERE name LIKE '김%';
 - BETWEEN은 1995년과 2000년을 모두 포함한다.
 - IN은 지정한 번호 중 하나와 일치하는 행을 찾는다.
 - LIKE '김%'는 김으로 시작하는 이름을 찾는다. %는 뒤에 문자가 0개 이상 올 수 있다는 뜻이다.
+
+## 03. 검증 및 트러블슈팅
+
+시드 삽입 순서와 복합 키 중복, 컬럼명 및 실제 조회 결과를 확인한다. 같은 월의 동일 신청이 중복되지 않도록 키를 설계한다.
+
+## 04. 복습 체크리스트
+
+아래 항목은 다시 복습할 때 직접 확인한다. 완료 여부는 원래 기록에 근거하며 새로 체크하지 않았다.
+
+- [ ] 회원·강좌·신청월의 복합 키가 필요한 이유를 설명한다.
+- [ ] DISTINCT, BETWEEN, IN, LIKE, IS NULL 각각의 결과를 비교한다.
+- [ ] COUNT(*)와 WHERE 조건을 조합해 이메일 미기재 회원을 조회한다.

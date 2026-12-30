@@ -1,13 +1,22 @@
-# 2026-11-19 TIL | DML·RETURNING·Python 연동
+# 2026-11-19 TIL | PostgreSQL DML·RETURNING과 Python 연동
+
+## 01. 학습 개요
 
 - **학습일:** 2026-11-19
 - **분류:** SQL
-- **핵심 요약:** INSERT, UPDATE, DELETE와 RETURNING으로 데이터를 변경하고 결과를 확인
+- **핵심 키워드:** INSERT, UPDATE, DELETE, RETURNING, psycopg, placeholder
+- **한 줄 요약:** DDL 이후 데이터 변경문과 RETURNING을 사용하고 Python에서 PostgreSQL 쿼리를 호출했다.
 - [전체 학습 목차](../README.md)
 
----
+**목차**
 
-## 1 INSERT와 RETURNING
+- [핵심 개념 및 실습](#02-핵심-개념-및-실습)
+- [검증 및 트러블슈팅](#03-검증-및-트러블슈팅)
+- [복습 체크리스트](#04-복습-체크리스트)
+
+## 02. 핵심 개념 및 실습
+
+### 1 INSERT와 RETURNING
 
 ```txt
 INSERT INTO sports (sport_name)
@@ -19,7 +28,7 @@ SELECT * FROM sports;
 
 RETURNING \*는 방금 추가한 행의 모든 컬럼을 반환한다. SERIAL로 발급된 sport\_id와 필라테스라는 종목명을 즉시 확인할 수 있다. 뒤의 SELECT는 종목 전체를 조회한다. 같은 INSERT를 재실행하면 sport\_name에 UNIQUE가 없는 현재 구조에서는 필라테스가 다시 등록될 수 있다.
 
-## 2 조회 결과로 연락 대상 등록
+### 2 조회 결과로 연락 대상 등록
 
 ```txt
 CREATE TABLE contact_lists
@@ -56,7 +65,7 @@ INSERT INTO ... SELECT는 조회 결과를 등록한다. CAST와 ::DATE는 날�
 
 UNION은 SELECT 전체 컬럼의 조합이 같은 행을 제거한다. 이메일과 전화번호가 모두 없는 회원은 reason 값이 다르므로 연락 대상에 두 행이 들어간다. 연락 대상 등록 후 이메일을 수정해도 이미 저장한 요청 기록이 자동으로 지워지지는 않는다.
 
-## 3 UPDATE로 회원과 강좌 수정
+### 3 UPDATE로 회원과 강좌 수정
 
 ```txt
 SELECT * FROM members WHERE member_id = 2;
@@ -87,7 +96,7 @@ RETURNING fee;
 
 1번 종목의 수강료를 현재 값에서 5% 인상한다. 예를 들어 기존 70,000원이면 73,500원이다. fee는 INT이므로 계산 결과를 정수로 저장한다. 재실행하면 인상된 값에 다시 1.05를 곱한다.
 
-## 4 서브쿼리로 정원 변경
+### 4 서브쿼리로 정원 변경
 
 ```txt
 UPDATE courses
@@ -106,7 +115,7 @@ RETURNING course_id, course_name, capacity;
 
 수업 원문의 RETURNING course\_id, course\_name capacity는 course\_name에 capacity라는 별칭을 붙이는 문법이다. 정원까지 보려는 의도에 맞춰 위에는 쉼표를 넣어 세 컬럼을 반환하도록 수정했다.
 
-## 5 DELETE와 NOT EXISTS
+### 5 DELETE와 NOT EXISTS
 
 ```txt
 SELECT * FROM lockers;
@@ -138,7 +147,7 @@ NOT EXISTS는 해당 회원의 수강 신청이 한 건도 없을 때 참이다.
 
 lockers.member\_id에 ON DELETE CASCADE가 설정돼 있으므로 회원 삭제 시 연결된 사물함 배정도 삭제된다. contact\_lists.member\_id에는 외래 키가 없어 연락 요청 기록은 남는다.
 
-## 6 DELETE TRUNCATE DROP TABLE 비교
+### 6 DELETE TRUNCATE DROP TABLE 비교
 
 | 구문 | 삭제 대상 | WHERE | 테이블 구조 | 자동 번호 기본 동작 |
 | --- | --- | --- | --- | --- |
@@ -153,7 +162,7 @@ TRUNCATE contact_lists RESTART IDENTITY;
 
 PostgreSQL에서는 위 세 작업 모두 트랜잭션 안에서 실행하고 COMMIT하기 전이라면 ROLLBACK으로 되돌릴 수 있다. 외래 키가 연결된 테이블은 삭제 방식별 제약을 확인해야 한다.
 
-## 7 맥에서 Python 프로젝트 열기
+### 7 맥에서 Python 프로젝트 열기
 
 ```txt
 cd ..
@@ -165,7 +174,7 @@ code .
 
 SportsCenter에서 상위 02\_database로 이동해 폴더 목록을 확인한 뒤 sportscenter\_app을 만들었다. code .은 현재 폴더를 VS Code에서 연다. Python 가상환경 생성과 의존성 설치 명령은 이번 터미널 기록에 없으므로 실제 실행 과정으로 추가하지 않았다.
 
-## 8 Psycopg 연결과 강좌 조회
+### 8 Psycopg 연결과 강좌 조회
 
 ```txt
 import psycopg
@@ -200,7 +209,7 @@ DSN은 접속할 호스트, 포트, DB, 사용자와 비밀번호를 담는다. 
 
 현재 LEFT JOIN은 신청 행이 없어도 강좌를 유지한다. e의 값을 출력하거나 WHERE에서 검사하지 않아 이 쿼리는 11월 신청 가능 여부나 잔여 정원을 판정하지 않는다. DISTINCT는 신청 행 연결로 중복된 강좌 표시를 제거한다.
 
-## 9 수강 신청 코드 점검과 보완
+### 9 수강 신청 코드 점검과 보완
 
 수업 원문에서 확인한 부분은 다음과 같다.
 
@@ -245,7 +254,7 @@ if __name__ == "__main__":
 
 기존 신청 중복, 없는 회원 번호, 정원 초과는 확인할 항목이다. 이 보완 예제에는 정원 확인과 동시 신청 제어를 구현하지 않았다. 기존 신청과 겹치면 DB가 중복을 거부하며 with 블록을 벗어나 롤백된다. 실제 접속 실행과 성공 출력은 미검증 상태다.
 
-### 재실습 확인 순서
+#### 재실습 확인 순서
 
 1. 강좌 목록 조회가 되는지 확인한다.
 2. 신청할 회원과 강좌가 존재하고 같은 달 신청이 없는지 확인한다.
@@ -259,6 +268,18 @@ WHERE member_id = 10
   AND enroll_month = '2026-11';
 ```
 
-## 10 오류와 회고
+### 10 오류와 회고
 
 SQL 변경문에는 WHERE와 RETURNING을 함께 사용해 대상과 결과를 확인하는 습관이 필요하다. course\_name capacity처럼 쉼표가 빠져도 별칭으로 해석돼 오류 없이 다른 결과가 나올 수 있었다. Python에서는 자리표시자의 대소문자, 튜플의 쉼표, SQL 문자열 사이 공백을 확인해야 한다.
+
+## 03. 검증 및 트러블슈팅
+
+자리표시자는 %s를 사용하며 SQL 문자열 공백, 쉼표와 WHERE 조건을 확인한다. 변경 쿼리는 테스트 DB에서 실행한다.
+
+## 04. 복습 체크리스트
+
+아래 항목은 다시 복습할 때 직접 확인한다. 완료 여부는 원래 기록에 근거하며 새로 체크하지 않았다.
+
+- [ ] UPDATE 대상 행을 SELECT로 먼저 확인하고 RETURNING으로 변경 결과를 확인한다.
+- [ ] DELETE, TRUNCATE, DROP TABLE의 대상과 영향을 비교한다.
+- [ ] psycopg 쿼리의 값 파라미터를 문자열 조립과 구분하고 commit이 필요한 시점을 설명한다.

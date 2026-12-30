@@ -1,13 +1,22 @@
 # 2026-12-01 TIL | CSS 선택자·박스 모델·Flex·Grid
 
+## 01. 학습 개요
+
 - **학습일:** 2026-12-01
 - **분류:** Frontend/HTML-CSS
-- **핵심 요약:** CSS 선택자와 박스 모델, Flex·Grid로 화면 배치
+- **핵심 키워드:** selector, box model, display, flex, grid, gap
+- **한 줄 요약:** CSS 선택자와 박스 모델, Flex·Grid를 활용하여 화면 배치와 반응형 구조를 학습했다.
 - [전체 학습 목차](../../README.md)
 
----
+**목차**
 
-## 1. 실습 파일 구성
+- [핵심 개념 및 실습](#02-핵심-개념-및-실습)
+- [검증 및 트러블슈팅](#03-검증-및-트러블슈팅)
+- [복습 체크리스트](#04-복습-체크리스트)
+
+## 02. 핵심 개념 및 실습
+
+### 1. 실습 파일 구성
 
 | 파일 | 학습 내용 |
 | --- | --- |
@@ -18,9 +27,9 @@
 | `flex01.html` | Flex 방향과 정렬 |
 | `grid01.html` | Grid 영역으로 페이지 배치 |
 
-## 2. 내부 스타일시트
+### 2. 내부 스타일시트
 
-### 수업 코드
+#### 수업 코드
 
 ```txt
 <!doctype html>
@@ -87,9 +96,9 @@ body {
 
 이 버튼에는 클릭 동작을 처리하는 코드가 없어, 현재는 버튼의 모양을 만드는 실습이다.
 
-## 3. 외부 스타일시트 연결
+### 3. 외부 스타일시트 연결
 
-### 수업 코드
+#### 수업 코드
 
 ```txt
 <!DOCTYPE html>
@@ -127,7 +136,7 @@ body {
 
 첨부 파일 이름만으로는 원래 폴더 배치를 확인할 수 없으므로 실제 저장 위치와 비교해야 한다.
 
-### 닫는 따옴표 수정
+#### 닫는 따옴표 수정
 
 원문에는 다음과 같이 닫는 따옴표가 빠져 있다.
 
@@ -143,9 +152,9 @@ body {
 
 따옴표가 빠지면 뒤의 마크업까지 속성 값으로 해석될 수 있다. 스타일이 적용되지 않을 때는 CSS 내용뿐 아니라 HTML 문법과 파일 경로도 확인해야 한다.
 
-## 4. 선택자와 공통 스타일
+### 4. 선택자와 공통 스타일
 
-### 기본 스타일과 버튼
+#### 기본 스타일과 버튼
 
 ```txt
 /* 태그 선택자 */
@@ -178,7 +187,7 @@ padding: 8px 20px;
 
 위아래에는 8px, 좌우에는 20px의 안 여백을 준다.
 
-### 내부 CSS와 외부 CSS 비교
+#### 내부 CSS와 외부 CSS 비교
 
 | 항목 | `style02.html` | `style.css` |
 | --- | --- | --- |
@@ -189,7 +198,7 @@ padding: 8px 20px;
 
 두 HTML 파일에 같은 `btn` 클래스가 있어도 **각 문서에서 연결하거나 작성한 CSS**에 따라 결과가 달라진다.
 
-### 자손 선택자와 자식 선택자
+#### 자손 선택자와 자식 선택자
 
 ```txt
 /* 자손 선택자 */
@@ -220,7 +229,7 @@ nav a:hover {
 
 `text-decoration: none`으로 기본 밑줄을 없애고, `:hover` 상태에서 다시 밑줄을 표시했다.
 
-### 프로필 상자
+#### 프로필 상자
 
 ```txt
 .profile-body {
@@ -251,7 +260,7 @@ box-shadow: 0px 6px 20px #1d64b0;
 
 현재 `content-box`이므로 내용 폭이 300px이면 좌우 테두리가 더해져 테두리까지의 폭은 302px이다.
 
-### 메뉴를 Flex로 배치
+#### 메뉴를 Flex로 배치
 
 ```txt
 header {
@@ -274,7 +283,7 @@ nav ul {
 
 `margin: 0`만으로 `ul`의 기본 `padding`까지 제거되지는 않는다. 또한 앞에서 지정한 `li`의 `margin-right: 10px`도 간격에 영향을 줄 수 있다.
 
-### 카드 배치
+#### 카드 배치
 
 ```txt
 .card-list {
@@ -307,7 +316,7 @@ flex: 1 1 100px;
 
 실제 배치에는 내용의 최소 크기와 `gap`도 영향을 준다.
 
-### 제목과 입력창
+#### 제목과 입력창
 
 ```txt
 h1 {
@@ -341,9 +350,9 @@ textarea {
 
 첨부한 `style03.html`에는 메뉴·카드·입력 요소가 없으므로, 해당 선택자의 효과를 보려면 그 요소들이 있는 HTML에 CSS를 연결해야 한다.
 
-## 5. 박스 모델과 box-sizing
+### 5. 박스 모델과 box-sizing
 
-### 수업 코드
+#### 수업 코드
 
 ```txt
 <!doctype html>
@@ -390,7 +399,7 @@ textarea {
 
 `content-box`의 `width`는 내용 폭이고, `border-box`의 `width`는 안 여백과 테두리까지 포함한다. 두 방식 모두 `margin`은 지정 폭에 포함하지 않는다. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing?utm_source=chatgpt.com)
 
-### 실제 폭 계산
+#### 실제 폭 계산
 
 | 구분 | `.box` | `.fit` |
 | --- | --- | --- |
@@ -411,9 +420,9 @@ border-box의 내용 폭
 
 같은 `width: 200px`이라도 실제 상자 폭이 다르다. 두 `div`는 기본적으로 위아래로 배치된다.
 
-## 6. Flex 방향과 정렬
+### 6. Flex 방향과 정렬
 
-### 수업 코드
+#### 수업 코드
 
 ```txt
 <!doctype html>
@@ -458,7 +467,7 @@ border-box의 내용 폭
 
 클래스 이름은 `row`지만 실제 방향은 `flex-direction: column`이 결정한다. 따라서 현재 파일은 **세로 배치**다.
 
-### 방향에 따라 달라지는 축
+#### 방향에 따라 달라지는 축
 
 일반적인 가로쓰기 환경에서 축은 다음과 같다. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts?utm_source=chatgpt.com)
 
@@ -474,7 +483,7 @@ border-box의 내용 폭
 
 현재 `column`이므로 `justify-content`는 세로 방향, `align-items`는 가로 방향에 작용한다.
 
-### 현재 코드에서 확인할 점
+#### 현재 코드에서 확인할 점
 
 ```txt
 .main {
@@ -498,7 +507,7 @@ border-box의 내용 폭
 내용 100px + 좌우 안 여백 20px = 120px
 ```
 
-### 방향 비교용 추가 예시
+#### 방향 비교용 추가 예시
 
 ```txt
 .row {
@@ -508,9 +517,9 @@ border-box의 내용 폭
 
 기존 방향을 `row`로 바꾸면 주축이 가로가 된다. 수업 원본은 `column`이며, 위 코드는 복습용 변경 예시다.
 
-## 7. Grid 페이지 구성
+### 7. Grid 페이지 구성
 
-### 수업 코드
+#### 수업 코드
 
 ```txt
 <!doctype html>
@@ -574,7 +583,7 @@ border-box의 내용 폭
 </html>
 ```
 
-### 열과 행 만들기
+#### 열과 행 만들기
 
 ```txt
 grid-template-columns: 100px 1fr 80px;
@@ -588,7 +597,7 @@ grid-template-rows: auto 1fr auto;
 
 `fr`은 Grid에서 사용할 수 있는 공간의 비율 단위다. 고정 열과 간격 등이 공간을 사용한 뒤 중앙 열이 나머지 공간을 활용한다. 콘텐츠 최소 크기에 따라 좁은 화면에서는 넘칠 수도 있다.
 
-### 영역 이름으로 배치하기
+#### 영역 이름으로 배치하기
 
 ```txt
 grid-template-areas:
@@ -605,7 +614,7 @@ grid-template-areas:
 
 `grid-area`가 이름이 같은 영역에 요소를 배치한다. `header`와 `footer`는 세 열 전체를 차지하도록 구성했다. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-areas?utm_source=chatgpt.com)
 
-### 동적 뷰포트 높이
+#### 동적 뷰포트 높이
 
 ```txt
 min-height: 100dvh;
@@ -615,7 +624,7 @@ min-height: 100dvh;
 
 `min-height`는 최소 높이이므로 콘텐츠가 많으면 더 커질 수 있다. `body`의 기본 여백이 남아 있으면 전체 높이가 화면보다 커질 수도 있다.
 
-### 직접 자식 전체 선택
+#### 직접 자식 전체 선택
 
 ```txt
 .page > * {
@@ -629,7 +638,7 @@ min-height: 100dvh;
 
 `main` 안의 `p`는 `.page`의 직접 자식이 아니므로 이 선택자로 직접 선택되지 않는다.
 
-### border와 border-radius 구분
+#### border와 border-radius 구분
 
 ```txt
 border: 10px;
@@ -655,9 +664,9 @@ border: 10px;
 
 모서리와 테두리는 서로 다른 속성이며 함께 사용할 수도 있다.
 
-## 8. 오류 확인과 회고
+### 8. 오류 확인과 회고
 
-### 코드에서 확인한 내용
+#### 코드에서 확인한 내용
 
 | 확인 항목 | 원인과 보완 방법 |
 | --- | --- |
@@ -669,3 +678,15 @@ border: 10px;
 | 지정 폭보다 상자가 커짐 | `content-box`에서 추가되는 안 여백·테두리 확인 |
 | 메뉴 간격이 예상보다 큼 | `gap`, `margin-right`, 기본 목록 여백을 함께 확인 |
 | CSS 규칙이 있는데 변화가 없음 | 선택자에 맞는 HTML 요소가 있는지 확인 |
+
+## 03. 검증 및 트러블슈팅
+
+border는 스타일이 있어야 보이고, content-box에서는 패딩과 테두리가 폭에 추가된다. CSS 연결 경로도 확인한다.
+
+## 04. 복습 체크리스트
+
+아래 항목은 다시 복습할 때 직접 확인한다. 완료 여부는 원래 기록에 근거하며 새로 체크하지 않았다.
+
+- [ ] 같은 width에서 content-box와 border-box의 실제 너비를 비교한다.
+- [ ] flex-direction을 바꿔 주축·교차축 정렬 차이를 확인한다.
+- [ ] 카드 목록을 Flex와 Grid로 각각 배치하고 화면 폭을 줄여 비교한다.

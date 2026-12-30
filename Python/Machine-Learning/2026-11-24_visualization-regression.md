@@ -1,13 +1,22 @@
-# 2026-11-24 TIL | 데이터 시각화와 회귀 평가
+# 2026-11-24 TIL | 데이터 시각화·상관계수와 선형회귀
+
+## 01. 학습 개요
 
 - **학습일:** 2026-11-24
 - **분류:** Python/Machine-Learning
-- **핵심 요약:** 매출 그래프와 주택 상관계수, 오피스텔 가격 예측과 회귀 평가
+- **핵심 키워드:** matplotlib, seaborn, scatter, correlation, LinearRegression, MAE/RMSE
+- **한 줄 요약:** 매출 그래프, 주택 데이터 상관계수, 오피스텔 면적·가격 예측 및 회귀 평가를 학습했다.
 - [전체 학습 목차](../../README.md)
 
----
+**목차**
 
-## 1. 월별 매출 선 그래프
+- [핵심 개념 및 실습](#02-핵심-개념-및-실습)
+- [검증 및 트러블슈팅](#03-검증-및-트러블슈팅)
+- [복습 체크리스트](#04-복습-체크리스트)
+
+## 02. 핵심 개념 및 실습
+
+### 1. 월별 매출 선 그래프
 
 ```txt
 import numpy as npimport pandas as pdimport seaborn as snsimport matplotlib.pyplot as plt# 맥 한글 폰트 설정plt.rcParams["font.family"] = "AppleGothic"fig, ax = plt.subplots(figsize=(6, 3))months = ["1월", "2월", "3월", "4월", "5월", "6월"]sales = [120, 135, 120, 160, 170, 192]ax.plot(months, sales, marker="o", label="매출")ax.set_title("My Mall 월 매출")ax.set_xlabel("월")ax.set_ylabel("매출(만원)")ax.legend()plt.show()
@@ -31,9 +40,9 @@ import numpy as npimport pandas as pdimport seaborn as snsimport matplotlib.pypl
 
 그래프에서는 3월에 매출이 감소한 뒤 6월까지 증가하는 흐름을 볼 수 있다.
 
-## 2. 주택 데이터 탐색과 상관계수
+### 2. 주택 데이터 탐색과 상관계수
 
-### CSV 불러오기
+#### CSV 불러오기
 
 ```txt
 house = pd.read_csv("./datasets/usa_housing.csv")print(house.shape)house
@@ -47,7 +56,7 @@ house = pd.read_csv("./datasets/usa_housing.csv")print(house.shape)house
 
 상대 경로는 현재 작업 디렉터리를 기준으로 해석되므로 `datasets/usa_housing.csv`가 해당 위치에 있어야 한다.
 
-### 조건에 맞는 주택 선택하기
+#### 조건에 맞는 주택 선택하기
 
 ```txt
 small = house[    (house["YearBuilt"] > 2015)    & (house["CrimeRate"] < 40)]small.shape
@@ -59,7 +68,7 @@ small = house[    (house["YearBuilt"] > 2015)    & (house["CrimeRate"] < 40)]sma
 
 **2015년보다 나중에 지어졌고 범죄율이 40 미만인 주택**은 10채다. 정확히 2015년이거나 범죄율이 40인 행은 제외된다.
 
-### 산점도와 상관계수 비교하기
+#### 산점도와 상관계수 비교하기
 
 ```txt
 plt.figure(figsize=(8, 4))plt.scatter(    house["SquareFeet"],    house["Price"],    alpha=0.4,    label="전체 300채")plt.scatter(    small["SquareFeet"],    small["Price"],    color="red",    s=50,    label="2015년 이후 건축·범죄율 40 미만")plt.xlabel("면적")plt.ylabel("가격")plt.legend()plt.show()print(    "전체 300채의 상관계수:",    round(house["SquareFeet"].corr(house["Price"]), 2))print(    "10채의 상관계수:",    round(small["SquareFeet"].corr(small["Price"]), 2))
@@ -74,7 +83,7 @@ plt.figure(figsize=(8, 4))plt.scatter(    house["SquareFeet"],    house["Price"]
 
 전체에서는 면적과 가격의 선형 관계가 약하지만, 선택한 10채에서는 강한 양의 관계가 나타났다. **어떤 데이터를 선택했는지에 따라 상관계수가 달라질 수 있다.** 부분집합에서 나타난 관계를 전체에 그대로 적용할 수는 없다.
 
-## 3. 오피스텔 데이터 생성과 저장
+### 3. 오피스텔 데이터 생성과 저장
 
 ```txt
 rng = np.random.default_rng(40)n = 200area = rng.uniform(20, 85, n)price = (    area * 450    + 5000    + rng.normal(0, 2500, n)).round(-1)special = rng.choice(n, 5, replace=False)price[special] += rng.uniform(15000, 25000, 5).round(-1)office = pd.DataFrame({    "area": area,    "price": price})office.describe().round(1)
@@ -107,7 +116,7 @@ rng = np.random.default_rng(40)n = 200area = rng.uniform(20, 85, n)price = (    
 
 이 데이터는 실습용 합성 데이터다. 코드에 면적과 가격의 현실 단위가 명시돼 있지 않아 임의로 평이나 만원을 붙이지 않았다.
 
-### CSV 저장하기
+#### CSV 저장하기
 
 ```txt
 office.to_csv("./datasets/office.csv", index=False)
@@ -115,7 +124,7 @@ office.to_csv("./datasets/office.csv", index=False)
 
 `index=False`는 인덱스를 별도 컬럼으로 저장하지 않는 옵션이다. 저장할 `datasets` 폴더가 있어야 한다.
 
-### 산점도 확인하기
+#### 산점도 확인하기
 
 ```txt
 plt.figure(figsize=(8, 5))plt.scatter(office["area"], office["price"], alpha=0.6)plt.title("오피스텔 시세 200건")plt.xlabel("면적")plt.ylabel("가격")plt.show()print("상관계수:", office["area"].corr(office["price"]))
@@ -127,9 +136,9 @@ plt.figure(figsize=(8, 5))plt.scatter(office["area"], office["price"], alpha=0.6
 
 면적이 커질수록 가격도 높아지는 양의 관계가 나타난다. 잡음과 특이매물을 추가했기 때문에 모든 점이 하나의 직선에 놓이지는 않는다.
 
-## 4. 선형회귀 모델 학습과 예측
+### 4. 선형회귀 모델 학습과 예측
 
-### 입력과 정답 만들기
+#### 입력과 정답 만들기
 
 ```txt
 from sklearn.linear_model import LinearRegressionX = office[["area"]]y = office["price"]model = LinearRegression()model.fit(X, y)print(f"기울기 w = {model.coef_[0]} 생성값: 450")print(f"절편 b = {model.intercept_} 생성값: 5000")
@@ -154,7 +163,7 @@ from sklearn.linear_model import LinearRegressionX = office[["area"]]y = office[
 
 잡음과 특이매물이 포함돼 있어 학습 계수는 원래 생성 계수와 차이가 났다.
 
-### 새로운 면적의 가격 예측하기
+#### 새로운 면적의 가격 예측하기
 
 ```txt
 new = pd.DataFrame({"area": [33, 59]})model.predict(new).round(-1)
@@ -171,7 +180,7 @@ array([20430., 31850.])
 
 학습할 때와 같은 컬럼명 `area`를 사용해 새 입력을 만들었다.
 
-### 회귀 직선 그리기
+#### 회귀 직선 그리기
 
 ```txt
 y_pred = model.predict(X)line = X.sort_values("area")line_pred = model.predict(line)plt.figure(figsize=(8, 5))plt.scatter(    office["area"], office["price"],    alpha=0.6, label="실제 시세")plt.plot(    line["area"], line_pred,    color="red", label="모델의 직선")plt.title("오피스텔 시세 200건 및 예측")plt.xlabel("면적")plt.ylabel("가격")plt.legend()plt.show()
@@ -179,7 +188,7 @@ y_pred = model.predict(X)line = X.sort_values("area")line_pred = model.predict(l
 
 `y_pred`는 학습에 사용한 데이터 전체의 예측값이다. 직선을 그릴 때는 면적을 정렬한 뒤 해당 순서로 예측했다. 원본에서 지정한 범례가 표시되도록 `plt.legend()`를 추가했다.
 
-## 5. 회귀 평가 지표
+### 5. 회귀 평가 지표
 
 ```txt
 from sklearn.metrics import (    mean_absolute_error,    mean_squared_error,    root_mean_squared_error,    r2_score)print(f"MAE = {mean_absolute_error(y, y_pred):,.0f}")print(f"MSE = {mean_squared_error(y, y_pred):,.0f}")print(f"RMSE = {root_mean_squared_error(y, y_pred):,.0f}")print(f"R_SCORE = {r2_score(y, y_pred):.3f}")
@@ -203,9 +212,9 @@ R_SCORE = 0.803
 
 이번 평가는 **모델을 학습한 데이터로 계산한 결과**다. 새로운 데이터에 대한 예측 성능은 아직 확인하지 않았다.
 
-## 6. 특이매물의 영향 비교
+### 6. 특이매물의 영향 비교
 
-### 제외 마스크 만들기
+#### 제외 마스크 만들기
 
 ```txt
 normal = np.ones(len(office), dtype=bool)normal[special] = Falseprint("특이매물", special)print("정상매물", normal.sum())
@@ -218,7 +227,7 @@ normal = np.ones(len(office), dtype=bool)normal[special] = Falseprint("특이매
 
 처음에는 모든 행을 `True`로 만든 뒤 특이매물 위치만 `False`로 바꿨다. 원문의 `정상매물`은 실습에서 의도적으로 추가한 5건을 제외한 행을 뜻한다.
 
-### 같은 모델로 평가 대상 비교하기
+#### 같은 모델로 평가 대상 비교하기
 
 ```txt
 all_rows = np.ones(len(office), dtype=bool)cases = [    ("전체 200건", all_rows),    ("특이매물 제외 195건", normal)]for name, mask in cases:    y_true = y[mask]    y_hat = y_pred[mask]    mae = mean_absolute_error(y_true, y_hat)    rmse = root_mean_squared_error(y_true, y_hat)    r2 = r2_score(y_true, y_hat)    print(f"{name} MAE {mae} | RMSE {rmse} | RScore {r2}")
@@ -235,12 +244,24 @@ all_rows = np.ones(len(office), dtype=bool)cases = [    ("전체 200건", all_ro
 
 평가에서 큰 오차를 가진 행이 제외되면서 MAE와 RMSE가 줄었다. 평가 대상이 달라졌기 때문에 이 결과만으로 모델 자체가 개선됐다고 판단할 수는 없다.
 
-## 7. 오류 확인과 회고
+### 7. 오류 확인과 회고
 
-### DataFrame 컬럼 선택
+#### DataFrame 컬럼 선택
 
 ```txt
 X = office[["area"]]y = office["price"]
 ```
 
 `office(["area"])`나 `office(price)`처럼 괄호를 사용하면 DataFrame을 함수처럼 호출해 오류가 난다. 컬럼 선택에는 대괄호를 사용하고, 모델 입력 `X`는 이중 대괄호로 2차원을 유지한다.
+
+## 03. 검증 및 트러블슈팅
+
+특이매물 제외 전후 평가는 같은 학습 모델의 평가 집합을 바꾼 결과다. 모델을 다시 학습해 성능이 좋아졌다고 말할 수 없다.
+
+## 04. 복습 체크리스트
+
+아래 항목은 다시 복습할 때 직접 확인한다. 완료 여부는 원래 기록에 근거하며 새로 체크하지 않았다.
+
+- [ ] 선 그래프와 산점도가 어떤 정보를 보여 주는지 비교한다.
+- [ ] DataFrame에서 X를 2차원, y를 1차원으로 선택한다.
+- [ ] MAE·RMSE·R²를 비교하고 동일 평가 집합의 비교가 중요한 이유를 설명한다.
