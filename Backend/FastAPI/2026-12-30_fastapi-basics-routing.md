@@ -303,7 +303,7 @@ URL 경로를 바꾸거나 상품 데이터를 생성하는 기능은 아니다.
 | 변경 | 1차 | 2차 |
 | --- | --- | --- |
 | 상품 데이터 형태 | item\_id를 딕셔너리로 반환 | Item 모델의 id·name 반환 |
-| 상품 모델 파일 | 없음 | models/[item.py](http://item.py), models/**init**.py 추가 |
+| 상품 모델 파일 | 없음 | `models/item.py`, `models/__init__.py` 추가 |
 | 조회 함수 반환 타입 | 별도 지정 없음 | `-> Item` 지정 |
 | 상품 문서 그룹 | 로컬에서만 tags 확인 | tags 설정이 이번 커밋에 포함 |
 | 계산 API | 없음 | GET /items/order/\{item\_id\} 추가 |
